@@ -1,0 +1,11 @@
+{
+  "endCommands": ["docker exec nginx nginx -s reload"],
+  "dockerComposePath": "docker-compose.yml",
+  "keepFiles": ["frontend/.env", ".env", "docker-compose.yml", "nginx"],
+  "serverInfo": {
+    "username": "root",
+    "ip": "69.62.75.215",
+    "workingDir": "/root/GreenSpace-New"
+  },
+  "sshKeyPath": "~/.ssh/my_server_key"
+}

@@ -4,6 +4,7 @@ services:
   frontend:
     build: ./frontend
     container_name: frontend
+    image: frontend
     expose:
       - "3000"
     env_file:
@@ -45,41 +46,57 @@ services:
       - "80:80"
       - "443:443"
     volumes:
-      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
-      - ./certbot/conf:/etc/letsencrypt
-      - ./certbot/www:/var/www/certbot
+      - ./nginx:/etc/nginx/conf.d
+      - certs:/etc/letsencrypt
+      - www:/var/www/certbot
     depends_on:
       - frontend
     restart: always
+    networks:
+      - default
+      - nginx-shared
 
   certbot:
     image: certbot/certbot
     container_name: certbot
     volumes:
-      - ./certbot/conf:/etc/letsencrypt
-      - ./certbot/www:/var/www/certbot
-    entrypoint:
-      [
-        "certbot",
-        "certonly",
-        "--webroot",
-        "--webroot-path=/var/www/certbot",
-        "--force-renewal",
-        "--email",
-        "ommdigitalwebsite@gmail.com",
-        "--agree-tos",
-        "--no-eff-email",
-        "-d",
-        "greenspaceinterior.in",
-        "-d",
-        "www.greenspaceinterior.in",
-        "-d",
-        "crm.greenspaceinterior.in",
-      ]
-    depends_on:
-      - nginx
+      - certs:/etc/letsencrypt
+      - www:/var/www/certbot
+    networks:
+      - default
+
+  # certbot:
+  #   image: certbot/certbot
+  #   container_name: certbot
+  #   volumes:
+  #     - ./certbot/conf:/etc/letsencrypt
+  #     - ./certbot/www:/var/www/certbot
+  #   entrypoint:
+  #     [
+  #       "certbot",
+  #       "certonly",
+  #       "--webroot",
+  #       "--webroot-path=/var/www/certbot",
+  #       "--keep-until-expiring",
+  #       "--email",
+  #       "ommdigitalwebsite@gmail.com",
+  #       "--agree-tos",
+  #       "--no-eff-email",
+  #       "-d",
+  #       "greenspaceinterior.in",
+  #       "-d",
+  #       "www.greenspaceinterior.in",
+  #       "-d",
+  #       "crm.greenspaceinterior.in",
+  #     ]
 
 volumes:
   db_data:
   mysql_data:
   wordpress_data:
+  certs:
+  www:
+
+networks:
+  nginx-shared:
+    external: true
