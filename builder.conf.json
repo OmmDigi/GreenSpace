@@ -7,5 +7,5 @@
     "ip": "69.62.75.215",
     "workingDir": "/root/GreenSpace-New"
   },
-  "sshKeyPath": "~/.ssh/my_server_key"
+  "sshKeyPath": "~/.ssh/vps_server_connector"
 }
