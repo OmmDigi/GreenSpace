@@ -11,8 +11,10 @@ interface IProps {
 export default function AOSProvider({ children }: IProps) {
   useEffect(() => {
     AOS.init({
-      duration: 1000, // Animation duration in milliseconds
+      duration: 700, // Animation duration in milliseconds
       once: true, // Animation runs only once
+      offset: 60, // Trigger threshold: px the element must scroll past the anchor point before animating (default 120)
+      anchorPlacement: "top-bottom", // Which part of the element meets which part of the viewport to start (element-top hits viewport-bottom)
     });
   }, []);
 

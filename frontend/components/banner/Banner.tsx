@@ -99,11 +99,16 @@ export default function Banner() {
       }}
       className="relative"
     >
-      <div className="flex w-full aspect-[3/1.2] max-sm:aspect-[3.6/5] cursor-pointer">
+      <div className="flex w-full overflow-hidden aspect-[3/1.2] max-sm:aspect-[3.6/5] cursor-pointer">
         {BANNER_ITEMS.map((item, index) => (
           <Image
             onClick={onImageClick}
             key={item.id}
+            // Slides are moved into view with CSS translate, which Safari's
+            // lazy-loading doesn't detect — so load every slide up front.
+            preload={index === 0}
+            loading="eager"
+            sizes="100vw"
             style={{ translate: `-${currentBannerIndex * 100}%` }}
             className={cn(
               "w-full flex-grow shrink-0 object-cover",

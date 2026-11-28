@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Button from "./Button";
 import OpenGetQuoteDialog from "./Utils/OpenGetQuoteDialog";
 import { cn } from "@/utils/cn";
@@ -100,10 +100,24 @@ const TABS = [
 export default function WhyGreenSpace() {
   const [currentTabIndex, setCurrentTabIndex] = useState<number>(0);
 
-  const imageToAddAtTab3 =
-    typeof window !== "undefined" && window.innerWidth <= 700
-      ? "/why-us/1,-2,-3-BHK-web-banner-Mobile.jpg"
-      : "/why-us/1,-2,-3-BHK-web-banner-final.png";
+  const [imageToAddAtTab3, setImageToAddAtTab3] = useState<string>("/why-us/1-2-3-BHK-web-banner-final_compressed.webp");
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth <= 640) {
+        setImageToAddAtTab3("/why-us/1-2-3-BHK-web-banner-Mobile_compressed.webp");
+      } else {
+        setImageToAddAtTab3("/why-us/1-2-3-BHK-web-banner-final_compressed.webp");
+      }
+    };
+
+    handleResize(); // Set initial value based on current window size
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
   return (
     <section>
@@ -192,6 +206,8 @@ export default function WhyGreenSpace() {
                 ? imageToAddAtTab3
                 : TABS[currentTabIndex].image
             }
+            // preload={currentTabIndex === 0}
+            loading={currentTabIndex === 0 ? "eager" : "lazy"}
             alt="Why Choose Us Image"
             height={1920}
             width={1920}

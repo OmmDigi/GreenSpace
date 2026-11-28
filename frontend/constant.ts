@@ -506,26 +506,26 @@ export const NAV_ITEMS: INav[] = [
 export const BANNER_ITEMS = [
   {
     id: "4",
-    bannerImage: "/banners/4.png",
-    bannerImageMobile: "/banners/m4.png",
+    bannerImage: "/banners/4.webp",
+    bannerImageMobile: "/banners/m4.webp",
     altTag: "Sample Alt Tag 1",
   },
   {
     id: "1",
-    bannerImage: "/banners/1.png",
-    bannerImageMobile: "/banners/m1.png",
+    bannerImage: "/banners/1.webp",
+    bannerImageMobile: "/banners/m1.webp",
     altTag: "Sample Alt Tag 1",
   },
   {
     id: "2",
-    bannerImage: "/banners/2.png",
-    bannerImageMobile: "/banners/m2.png",
+    bannerImage: "/banners/2.webp",
+    bannerImageMobile: "/banners/m2.webp",
     altTag: "Sample Alt Tag 2",
   },
   {
     id: "3",
-    bannerImage: "/banners/3.png",
-    bannerImageMobile: "/banners/m3.png",
+    bannerImage: "/banners/3.webp",
+    bannerImageMobile: "/banners/m3.webp",
     altTag: "Sample Alt Tag 3",
   },
   // {
